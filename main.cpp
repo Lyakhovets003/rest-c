@@ -32,6 +32,7 @@ int main() {
     svr.set_logger([](const httplib::Request& req, const httplib::Response& res) {
         std::cout << "[" << req.method << "] " << req.path
                   << " -> " << res.status << std::endl;
+        write_log("REQUEST", req.method + " " + req.path + " " + std::to_string(res.status));   // [FIX]
     });
 
     // ---- 5. Единый формат ошибок ----
