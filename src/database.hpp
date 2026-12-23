@@ -92,8 +92,11 @@ inline std::vector<std::string> db_row(const std::string& sql,
 // ---------------------------------------------------------------------------
 // Запись в системный лог.
 // ---------------------------------------------------------------------------
+inline std::string now_iso();   // [FIX] объявление до использования
+
 inline void write_log(const std::string& status, const std::string& msg) {
-    db_run("INSERT INTO logs (status,message) VALUES (?,?);", {status, msg});
+    db_run("INSERT INTO logs (datetime,status,message) VALUES (?,?,?);",   // [FIX]
+           {now_iso(), status, msg});
 }
 
 // ---------------------------------------------------------------------------
